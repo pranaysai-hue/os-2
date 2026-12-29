@@ -1,0 +1,35 @@
+
+// 1(a)
+mkdir -p ~/os-lab/s2
+cd ~/os-lab/s2
+printf "Permission demo\n" > access.txt
+ls -l access.txt
+chmod u=rw,g=r,o= access.txt
+ls -l access.txt
+chmod 640 access.txt
+ls -l access.txt
+
+//1(b)
+Enter the following script (also supplied in the code package). Save with Ctrl+O, Enter; exit with Ctrl+X.
+#!/usr/bin/env bash
+set -u
+mkdir -p backup || exit 1
+count=0
+for file in *.txt; do
+    [ -f "$file" ] || continue
+    if [ -e "backup/$file" ]; then
+        printf 'Skipped: %s (exists)\n' "$file"
+    elif cp -- "$file" backup/; then
+        printf 'Copied: %s\n' "$file"
+        count=$((count + 1))
+    else
+        printf 'Copy failed: %s\n' "$file" >&2
+        exit 1
+    fi
+done
+printf 'Files copied: %d\n' "$count"
+chmod u+x backup.sh
+./backup.sh
+ls backup
+./backup.sh
+
